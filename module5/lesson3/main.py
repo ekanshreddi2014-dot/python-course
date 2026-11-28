@@ -1,0 +1,58 @@
+#inheritence:function by which a class passes down its features to another class.the class the receives the feature is called child class and the classs giving them the feaures is called the parent class.
+#example:
+class car:
+    def __init__(self,seats,speed,mileage):
+        self.seats = seats
+        self.speed = speed
+        self.mileage = mileage
+    def sound(self):
+        print("wroom")
+class sedan(car):
+    def car_type(self):
+        print("sedan car")
+sedan_obj1 = sedan(4,150,"9 km/h")
+print(sedan_obj1.seats)
+print(sedan_obj1.speed)
+print(sedan_obj1.mileage)
+sedan_obj1.sound()
+sedan_obj1.car_type()
+#super keyword:super keyword gives you the access to the access to the parent class without naming it witout passing self.
+#example:
+class person:
+    def __init__(self,name,age):
+        self.name = name
+        self.age = age
+class student(person):
+    def __init__(self,name,age,roll_no):
+        super().__init__(name,age)
+        self.roll_no = roll_no
+student1 = student("jake",6,1)
+print(student1.name)
+print(student1.age)
+print(student1.roll_no)
+#overriding a method:if the child class defines a method with the same name as the parent class,the childs method is used instead of the parents.
+#issubclass:checks whether one class inherits from another and iit returns true or false.
+#example:
+class vehicle:
+    def __init__(self,brand,speed,colour):
+        self.brand = brand
+        self.speed = speed
+        self.colour = colour
+    def info(self):
+        print(self.brand," runs at ",self.speed," and is ",self.colour," in colour.")
+class car(vehicle):
+    def __init__(self,brand,speed,colour,door):
+        super().__init__(brand,speed,colour)
+        self.door = door
+    def info(self):
+        super().info()
+        print("it has ",self.door," doors.")
+vehicle_car = car("mercedes",250,"black",4)
+vehicle_car.info()
+print(issubclass(car,vehicle))
+#activities:
+# My Family Trait Tree
+# Outline:
+# A My Family Trait Tree program that builds
+#  a parent class holding shared family traits, a child class that inherits and adds its own details
+# , overrides a method to show everything together, and checks the family connection with issubclass().

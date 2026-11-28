@@ -60,3 +60,15 @@ object1 = make()
 # Project:
 # https://codingal.s3.ap-south-1.amazonaws.com/media/blackops/lesson-plan-assets/More_on_Object-Oriented
 # _Programming_bpc-96fc.zip
+#solution:
+class AddTuple:
+    def find(self, t, s):
+        for i in range(len(t)):
+            for j in range(i + 1, len(t)):
+                if t[i] + t[j] == s:
+                    return i, j
+nums = (10, 20, 30, 40, 50, 60, 70)
+target = int(input("Enter sum: "))
+obj = AddTuple()
+ans = obj.find(nums, target)
+print("Positions:", ans)
